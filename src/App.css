@@ -1,0 +1,416 @@
+/* Page Wrapper */
+.page-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #eceeef;
+  background-image: radial-gradient(
+      circle at 20% 15%,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0) 45%
+    ),
+    radial-gradient(
+      circle at 80% 85%,
+      rgba(38, 49, 50, 0.04) 0%,
+      rgba(38, 49, 50, 0) 45%
+    );
+}
+
+/* Main Centered White Card */
+.linktree-card {
+  width: 100%;
+  max-width: 488px;
+  background-color: #ffffff;
+  border-radius: 36px;
+  padding: 52px 38px 36px;
+  box-shadow: 0 24px 56px rgba(38, 49, 50, 0.08),
+    0 6px 16px rgba(38, 49, 50, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Profile Header */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.avatar-wrapper {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background-color: #f5f2ed;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(38, 49, 50, 0.12),
+    0 0 0 1px rgba(38, 49, 50, 0.06);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avatar-wrapper:hover {
+  transform: scale(1.04);
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 48%;
+  transform: scale(1.2);
+  display: block;
+}
+
+.avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #263132;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.profile-username {
+  margin-top: 18px;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #1f2829;
+}
+
+.profile-description {
+  margin-top: 8px;
+  max-width: 340px;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.48;
+  color: #4f5b5c;
+}
+
+/* Vertical Links Container */
+.links-list {
+  width: 100%;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Individual Link Button Row */
+.link-item {
+  position: relative;
+  width: 100%;
+  background-color: #263132;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(38, 49, 50, 0.1);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+  animation: itemEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.08s + var(--stagger-index, 0) * 0.06s);
+}
+
+.link-item:hover {
+  transform: translateY(-2px);
+  background-color: #2f3c3e;
+  box-shadow: 0 10px 22px rgba(38, 49, 50, 0.2);
+}
+
+.link-item:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.link-item.menu-open {
+  z-index: 20;
+}
+
+.link-anchor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 16px 52px;
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 12px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+}
+
+.link-anchor:focus-visible {
+  outline: 2px solid #263132;
+  outline-offset: 3px;
+}
+
+.link-label {
+  display: inline-block;
+}
+
+/* Left Icon / Logo Inside Button */
+.link-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: 6px;
+  pointer-events: none;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Vertical Three-Dot Button */
+.link-more-btn {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.link-more-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.link-more-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 1px;
+}
+
+.link-item.menu-open .link-more-btn {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Contextual Actions Popover */
+.link-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 6px;
+  min-width: 168px;
+  background-color: #ffffff;
+  border: 1px solid rgba(38, 49, 50, 0.1);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(38, 49, 50, 0.16),
+    0 2px 6px rgba(38, 49, 50, 0.08);
+  z-index: 30;
+  animation: menuPop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.link-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #263132;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.link-menu-item:hover {
+  background-color: #f2f4f4;
+  color: #161d1e;
+}
+
+/* Footer Decorative Signature */
+.card-footer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.footer-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: #4f5b5c;
+  text-align: center;
+  cursor: default;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background-color: #263132;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(38, 49, 50, 0.24);
+  z-index: 50;
+  animation: toastEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Keyframes */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes itemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 28px 16px;
+  }
+
+  .linktree-card {
+    max-width: 440px;
+    border-radius: 32px;
+    padding: 46px 30px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    padding: 18px 12px;
+    align-items: center;
+  }
+
+  .linktree-card {
+    border-radius: 28px;
+    padding: 40px 20px 28px;
+  }
+
+  .avatar-wrapper {
+    width: 88px;
+    height: 88px;
+  }
+
+  .profile-username {
+    font-size: 1.18rem;
+  }
+
+  .profile-description {
+    font-size: 0.92rem;
+    max-width: 280px;
+  }
+
+  .links-list {
+    margin-top: 28px;
+    gap: 12px;
+  }
+
+  .link-anchor {
+    min-height: 54px;
+    padding: 14px 48px;
+    font-size: 0.93rem;
+  }
+
+  .link-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .card-footer {
+    margin-top: 32px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .linktree-card,
+  .link-item,
+  .link-menu,
+  .toast {
+    animation: none;
+  }
+
+  .avatar-wrapper,
+  .link-item,
+  .link-more-btn {
+    transition: none;
+  }
+}
